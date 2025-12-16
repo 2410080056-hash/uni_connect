@@ -1,0 +1,22 @@
+{% extends 'portal/base.html' %}
+
+{% block content %}
+<h1 style="margin-bottom: 2rem;">All Opportunities</h1>
+
+<div class="card-grid">
+    {% for opp in opportunities %}
+    <div class="card">
+        <span class="tag">{{ opp.get_type_display }}</span>
+        <h3>{{ opp.title }}</h3>
+        <div class="meta">
+            <span>{{ opp.university.name|default:"General" }}</span>
+            <span>{{ opp.date|date:"M d, Y" }}</span>
+        </div>
+        <p style="color: var(--text-secondary); margin-bottom: 1rem;">{{ opp.description }}</p>
+        <a href="{{ opp.link }}" target="_blank" class="btn btn-primary" style="font-size: 0.9rem;">View Details</a>
+    </div>
+    {% empty %}
+    <p>No opportunities found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'portal/base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h2 style="margin-bottom: 1.5rem; text-align: center;">Post an Opportunity</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+            <div style="color: #ef4444; font-size: 0.8rem; margin-top: 0.25rem;">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Post Opportunity</button>
+    </form>
+</div>
+{% endblock %}
